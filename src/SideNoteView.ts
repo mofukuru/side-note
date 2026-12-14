@@ -1,11 +1,13 @@
 import { ItemView, WorkspaceLeaf, TFile, MarkdownView, Notice, ViewStateResult, MarkdownRenderer, Scope, Platform, setIcon } from "obsidian";
 import type { SideNotePlugin } from "./types";
+import { attachImagePaste } from "./imagePaste";
 import { COMMENT_COLORS } from "./types";
 import type { Comment } from "./commentManager";
 import type { CustomViewState } from "./types";
 import { ConfirmDeleteModal } from "./ConfirmDeleteModal";
 import { ConfirmDiscardModal } from "./ConfirmDiscardModal";
 import { generateCommentId } from "./utils";
+import { attachLinkSuggest } from "./LinkSuggestModal";
 
 interface PendingAdd {
     filePath: string;
@@ -416,11 +418,13 @@ export class SideNoteView extends ItemView {
         if (this.editingSelectionStart !== null && this.editingSelectionEnd !== null) {
             textarea.setSelectionRange(this.editingSelectionStart, this.editingSelectionEnd);
         }
-        textarea.addEventListener('input', () => {
+        const syncEditDraft = () => {
             this.editingDraft = textarea.value;
             this.editingSelectionStart = textarea.selectionStart;
             this.editingSelectionEnd = textarea.selectionEnd;
-        });
+        };
+        textarea.addEventListener('input', syncEditDraft);
+        attachLinkSuggest(this.app, textarea, filePath, syncEditDraft);
 
         const doSave = async () => {
             const text = this.editingDraft.trim();
@@ -429,6 +433,11 @@ export class SideNoteView extends ItemView {
         };
 
         this.pushEditScope(() => void doSave(), onCancel);
+        attachImagePaste(this.app, textarea, filePath, (value) => {
+            this.editingDraft = value;
+            this.editingSelectionStart = textarea.selectionStart;
+            this.editingSelectionEnd = textarea.selectionEnd;
+        });
 
         const actionsDiv = form.createDiv({ cls: "sidenote-edit-actions" });
         const quoteBtn = actionsDiv.createEl("button", { text: "Quote selection", cls: "sidenote-edit-quote" });
@@ -472,11 +481,13 @@ export class SideNoteView extends ItemView {
         if (this.pendingAddSelectionStart !== null && this.pendingAddSelectionEnd !== null) {
             textarea.setSelectionRange(this.pendingAddSelectionStart, this.pendingAddSelectionEnd);
         }
-        textarea.addEventListener('input', () => {
+        const syncAddDraft = () => {
             this.pendingAddDraft = textarea.value;
             this.pendingAddSelectionStart = textarea.selectionStart;
             this.pendingAddSelectionEnd = textarea.selectionEnd;
-        });
+        };
+        textarea.addEventListener('input', syncAddDraft);
+        attachLinkSuggest(this.app, textarea, pa.filePath, syncAddDraft);
 
         const saveNew = async () => {
             const text = this.pendingAddDraft.trim();
@@ -517,6 +528,11 @@ export class SideNoteView extends ItemView {
         };
 
         this.pushEditScope(() => void saveNew(), cancelNew);
+        attachImagePaste(this.app, textarea, pa.filePath, (value) => {
+            this.pendingAddDraft = value;
+            this.pendingAddSelectionStart = textarea.selectionStart;
+            this.pendingAddSelectionEnd = textarea.selectionEnd;
+        });
 
         const actionsDiv = form.createDiv({ cls: "sidenote-edit-actions" });
         const quoteBtn = actionsDiv.createEl("button", { text: "Quote selection", cls: "sidenote-edit-quote" });

@@ -1,12 +1,12 @@
 {
 	"name": "side-note",
-	"version": "1.3.0",
+	"version": "1.4.0",
 	"description": "Add comment on the part of sentence and refer in comment view.",
 	"main": "main.js",
 	"scripts": {
 		"dev": "node esbuild.config.mjs",
 		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
-		"test": "tsc -p tsconfig.test.json && node --test .test-dist/tests/**/*.test.js",
+		"test": "tsc -p tsconfig.test.json && node scripts/run-tests.mjs",
 		"version": "node version-bump.mjs && git add manifest.json versions.json"
 	},
 	"keywords": [],

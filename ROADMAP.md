@@ -2,14 +2,16 @@
 
 English | [日本語](ROADMAP-ja.md)
 
-Last updated: 2026-10-13 (as of v1.3.0)
+Last updated: 2026-12-14 (as of v1.4.0)
 
 ## Status
 
-- Latest release: **v1.3.0** (multiple highlight colors, #40)
-- Awaiting review: **PR #43** fix for editor highlights disappearing in notes with CRLF line endings
+- Latest release: **v1.4.0**
+- Awaiting review:
+  - **PR #47** relinking comments to notes moved outside Obsidian, and anchor recovery (external PR). I asked for it to be split into four; the CI test step (#53) and the Chinese README (#54) are merged. Anchor recovery and link repair are still to come from the author
 - Open issues:
-  - #19 Wish list — mostly done. The remaining item, two-way Markdown backup, is covered by Phase 1
+  - #19 Wish list — mostly done (v1.4.0 follows edits inside a highlight and adds a note picker on `[[`). The remaining item, two-way Markdown backup, is covered by Phase 1
+  - #48 Displaying images in comments — v1.4.0 supports pasting and dropping images. Waiting for the reporter to confirm
   - #9 Exporting comments to Docx — covered by Phase 3
 
 ## Phase 1: Storage format v2 (Markdown sidecars as the source of truth)
@@ -78,7 +80,7 @@ The principle is **"never discard what we cannot interpret; keep it as body text
 - [ ] Avoid reload loops triggered by our own writes (reuse the current `isSavingData` mechanism)
 - [ ] Replace the save path (write to both sidecars and `data.json`)
 - [ ] Keep sidecars in sync when notes are renamed or deleted
-- [ ] Run `npm test` in CI (add it to `ci.yml`)
+- [x] Run `npm test` in CI (add it to `ci.yml`) — done in #53
 - [ ] Document the new format in the README (English and Japanese), including how AI or people can write it by hand
 
 ### Unverified risks
@@ -110,3 +112,4 @@ Built on top of the v2 format.
 - [ ] Detect and relink comments that point to a note that no longer exists. When a note is moved outside Obsidian (`mv`, git, or while Obsidian is closed), no `rename` event fires and `filePath` keeps the old path. `isOrphaned` is not set either, so the comment is shown nowhere and no warning appears
   - Check that each `filePath` exists on startup and on the `delete` event, and show the count in the settings
   - If a note with the same file name contains the `selectedText`, offer to relink it (otherwise let the user pick)
+  - The "link repair" part of external PR #47 covers this. Waiting for it to be submitted separately
