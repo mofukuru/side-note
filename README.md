@@ -1,5 +1,7 @@
 # SideNote
 
+[日本語](./README-ja.md) · [中文](./README-zh.md)
+
 SideNote is a plugin for [Obsidian](https://obsidian.md) that allows you to add comments to your notes. These comments are displayed in a dedicated side pane, making it easy to review and navigate annotations without cluttering the main text. Comments are highlighted directly in the editor for quick visual reference.
 
 ## Features
@@ -204,6 +206,12 @@ Access settings via Settings → Side Note:
 - Orphaned comments (red markers) remain in the OT tracker and continue to follow edits, with automatic recovery when the original text reappears (e.g. after Ctrl+Z)
 - On cold start or external file modification, stored absolute offsets are verified first; only if stale does a ±50-line proximity SHA256 search run
 - Uses CodeMirror 6 decorations for in-editor highlighting
+
+## Community CSS Snippet
+
+AliciaLab shared a CSS snippet that restyles SideNote's sidebar and comment box. Screenshots and the file are in [#55](https://github.com/mofukuru/side-note/issues/55). To use it, put the file in `.obsidian/snippets/` and turn it on under Settings → Appearance → CSS snippets.
+
+The snippet is licensed separately under CC BY-NC-ND 4.0 and is not part of SideNote. It relies on SideNote's class names, which may change in future versions.
 
 ## Version History
 
