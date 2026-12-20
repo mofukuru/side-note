@@ -2,11 +2,11 @@
 
 English | [日本語](ROADMAP-ja.md)
 
-Last updated: 2026-12-14 (as of v1.4.0)
+Last updated: 2026-12-20 (as of v1.4.1)
 
 ## Status
 
-- Latest release: **v1.4.0**
+- Latest release: **v1.4.1**
 - Awaiting review:
   - **PR #47** relinking comments to notes moved outside Obsidian, and anchor recovery (external PR). I asked for it to be split into four; the CI test step (#53) and the Chinese README (#54) are merged. Anchor recovery and link repair are still to come from the author
 - Open issues:
