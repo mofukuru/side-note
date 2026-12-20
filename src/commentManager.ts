@@ -35,7 +35,7 @@ export class CommentManager {
 
     private generateHash(text: string): string {
         try {
-            // eslint-disable-next-line @typescript-eslint/no-var-requires
+            // eslint-disable-next-line @typescript-eslint/no-var-requires -- This hash must be synchronous, so Web Crypto (async) cannot be used; Node's crypto exists only on desktop and is loaded lazily
             const nodeCrypto = require('crypto');
             return nodeCrypto.createHash('sha256').update(text).digest('hex');
         } catch {
