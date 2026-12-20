@@ -215,6 +215,10 @@ The snippet is licensed separately under CC BY-NC-ND 4.0 and is not part of Side
 
 ## Version History
 
+### 1.4.1
+- Added a Chinese README (#54, thanks to @4444Hao)
+- Added a reason to each ESLint directive comment, as asked by the Obsidian community plugin scan (#58). No change in behavior
+
 ### 1.4.0
 - **Comments now follow edits made inside their highlight** (#19)
   - Correcting a word, adding text, or deleting a few characters inside a highlight used to orphan the comment, because the highlighted text no longer matched exactly
