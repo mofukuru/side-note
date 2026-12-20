@@ -9,7 +9,7 @@ export async function generateHash(text: string): Promise<string> {
         return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
     } catch {
         try {
-            // eslint-disable-next-line @typescript-eslint/no-var-requires
+            // eslint-disable-next-line @typescript-eslint/no-var-requires -- Node's crypto exists only on desktop, so it is loaded lazily as a fallback when Web Crypto is unavailable
             const nodeCrypto = require('crypto');
             return nodeCrypto.createHash('sha256').update(text).digest('hex');
         } catch {
@@ -30,7 +30,7 @@ export function generateCommentId(): string {
         return crypto.randomUUID();
     }
     try {
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
+        // eslint-disable-next-line @typescript-eslint/no-var-requires -- Node's crypto exists only on desktop, so it is loaded lazily as a fallback when crypto.randomUUID is unavailable
         const nodeCrypto = require('crypto');
         if (typeof nodeCrypto.randomUUID === "function") {
             return nodeCrypto.randomUUID();

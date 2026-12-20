@@ -27,8 +27,7 @@ Object.assign(globalThis, {
     NodeFilter: { SHOW_TEXT: 4 },
 });
 
-// Required (not imported) so the Plugin stub above is in place first.
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+// eslint-disable-next-line @typescript-eslint/no-var-requires -- Required (not imported) so the Plugin stub above is in place first
 const { default: SideNote } = require("../src/main") as { default: typeof SideNoteType };
 const MarkdownView = obsidian.MarkdownView as new () => object;
 
